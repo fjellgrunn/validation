@@ -12,6 +12,16 @@ describe('validation utils type guards', () => {
     expect(isPriKey(undefined)).toBe(false);
   });
 
+  it('rejects null fields and non-object keys without throwing', () => {
+    for (const key of [null, undefined, 1, 'key', { kt: null, pk: '1' }, { kt: 'product', pk: null }]) {
+      expect(isPriKey(key)).toBe(false);
+      expect(isComKey(key)).toBe(false);
+    }
+    expect(isComKey({ kt: 'product', pk: null, loc: [] })).toBe(false);
+    expect(isComKey({ kt: null, pk: '1', loc: [] })).toBe(false);
+    expect(isPriKey({ kt: 'product', pk: '1', loc: null })).toBe(false);
+  });
+
   it('isComKey accepts empty loc arrays', () => {
     expect(isComKey({ kt: 'product', pk: '1', loc: [] })).toBe(true);
     expect(isPriKey({ kt: 'product', pk: '1', loc: [] })).toBe(false);

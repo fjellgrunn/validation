@@ -3,17 +3,16 @@ import { ComKey, LocKey, PriKey } from "@fjell/types";
 export const isComKey = (key: any): key is ComKey<any, any, any, any, any, any> => {
   return key != null &&
     typeof key === 'object' &&
-    typeof key.pk !== 'undefined' &&
-    typeof key.kt !== 'undefined' &&
-    typeof key.loc !== 'undefined' &&
+    key.pk != null &&
+    key.kt != null &&
     Array.isArray(key.loc);
 }
 
 export const isPriKey = (key: any): key is PriKey<any> => {
   return key != null &&
     typeof key === 'object' &&
-    typeof key.pk !== 'undefined' &&
-    typeof key.kt !== 'undefined' &&
+    key.pk != null &&
+    key.kt != null &&
     typeof key.loc === 'undefined';
 }
 
