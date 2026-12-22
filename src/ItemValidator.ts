@@ -5,10 +5,10 @@
  */
 
 import type { Item } from "@fjell/types";
-import { toKeyTypeArray } from "./utils";
+import { toKeyTypeArray } from "./utils.js";
 import type { AllItemTypeArrays, ComKey, PriKey } from "@fjell/types";
 import Logging from "@fjell/logging";
-import { summarizeKey, summarizePayload } from "./redact";
+import { summarizeKey, summarizePayload } from "./redact.js";
 
 const logger = Logging.getLogger('validation.ItemValidator');
 

@@ -6,9 +6,9 @@
 
 import type { ComKey, PriKey } from "@fjell/types";
 import type { Coordinate } from "@fjell/types";
-import { isComKey, isPriKey } from "./utils";
+import { isComKey, isPriKey } from "./utils.js";
 import Logging from "@fjell/logging";
-import { summarizeKey } from "./redact";
+import { summarizeKey } from "./redact.js";
 
 const logger = Logging.getLogger('validation.KeyValidator');
 

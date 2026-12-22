@@ -1,5 +1,5 @@
-import { FieldError, ValidationError } from "./errors";
-import { SchemaValidator } from "./types";
+import { FieldError, ValidationError } from "./errors.js";
+import { SchemaValidator } from "./types.js";
 
 /**
  * Validates data against a schema validator (Zod, Yup, etc.)
