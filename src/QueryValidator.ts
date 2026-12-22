@@ -6,7 +6,7 @@
 
 import type { ItemQuery, OperationParams } from "@fjell/types";
 import Logging from "@fjell/logging";
-import { summarizePayload } from "./redact";
+import { summarizePayload } from "./redact.js";
 
 const logger = Logging.getLogger('validation.QueryValidator');
 

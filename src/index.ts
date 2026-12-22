@@ -11,16 +11,16 @@
  */
 
 // Types
-export type { ValidationOptions, ValidationResult, SchemaValidator } from './types';
+export type { ValidationOptions, ValidationResult, SchemaValidator } from './types.js';
 
 // Location validation
-export { validateLocations, isValidLocations } from './LocationValidator';
+export { validateLocations, isValidLocations } from './LocationValidator.js';
 
 // Key validation
-export { validateKey, validatePriKey, validateComKey } from './KeyValidator';
+export { validateKey, validatePriKey, validateComKey } from './KeyValidator.js';
 
 // Item validation
-export { validatePK, validateKeys } from './ItemValidator';
+export { validatePK, validateKeys } from './ItemValidator.js';
 
 // Query and parameter validation
 export {
@@ -29,12 +29,12 @@ export {
   validateFinderName,
   validateActionName,
   validateFacetName
-} from './QueryValidator';
+} from './QueryValidator.js';
 
 // Schema validation
-export { validateSchema } from './schema';
+export { validateSchema } from './schema.js';
 
 // Errors
-export { ValidationError } from './errors';
-export type { FieldError } from './errors';
+export { ValidationError } from './errors.js';
+export type { FieldError } from './errors.js';
 

@@ -7,7 +7,7 @@
 import type { LocKey, LocKeyArray } from "@fjell/types";
 import type { Coordinate } from "@fjell/types";
 import Logging from "@fjell/logging";
-import type { ValidationResult } from "./types";
+import type { ValidationResult } from "./types.js";
 
 const logger = Logging.getLogger('validation.LocationValidator');
 
