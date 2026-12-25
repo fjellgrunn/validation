@@ -53,22 +53,11 @@ export const validateLocations = <
   const expectedLocationTypes = keyTypeArray.slice(1); // Remove primary key type
   const actualLocationTypes = (locations as Array<LocKey<L1 | L2 | L3 | L4 | L5>>).map(loc => loc.kt);
   
-  logger.debug(`Validating locations for ${operation}`, {
-    expected: expectedLocationTypes,
-    actual: actualLocationTypes,
-    coordinate: keyTypeArray
-  });
+  logger.debug('Validating locations');
   
   // Check if lengths match
   if (actualLocationTypes.length > expectedLocationTypes.length) {
-    logger.error('Location key array has too many elements', {
-      expected: expectedLocationTypes.length,
-      actual: actualLocationTypes.length,
-      expectedTypes: expectedLocationTypes,
-      actualTypes: actualLocationTypes,
-      coordinate,
-      operation
-    });
+    logger.error('Location key array has too many elements');
     throw new Error(
       `Invalid location key array for ${operation}: ` +
       `Expected at most ${expectedLocationTypes.length} location keys ` +
@@ -81,15 +70,7 @@ export const validateLocations = <
   // Check if each position matches the expected hierarchy
   for (let i = 0; i < actualLocationTypes.length; i++) {
     if (expectedLocationTypes[i] !== actualLocationTypes[i]) {
-      logger.error('Location key array order mismatch', {
-        position: i,
-        expected: expectedLocationTypes[i],
-        actual: actualLocationTypes[i],
-        expectedHierarchy: expectedLocationTypes,
-        actualOrder: actualLocationTypes,
-        coordinate,
-        operation
-      });
+      logger.error('Location key array order mismatch');
       throw new Error(
         `Invalid location key array order for ${operation}: ` +
         `At position ${i}, expected key type "${expectedLocationTypes[i]}" ` +
@@ -100,7 +81,7 @@ export const validateLocations = <
     }
   }
   
-  logger.debug(`Location key array validation passed for ${operation}`, { locations });
+  logger.debug('Location key array validation passed');
 };
 
 /**

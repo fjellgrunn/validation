@@ -32,7 +32,7 @@ export const validateQuery = (
   }
   
   if (typeof query !== 'object') {
-    logger.error(`Invalid query type for ${operation}`, { query, type: typeof query });
+    logger.error('Invalid query type');
     throw new Error(
       `[${operation}] Invalid query parameter.\n` +
       `\n` +
@@ -47,7 +47,7 @@ export const validateQuery = (
   }
   
   if (Array.isArray(query)) {
-    logger.error(`Query cannot be an array for ${operation}`, { query });
+    logger.error('Query cannot be an array');
     throw new Error(
       `[${operation}] Invalid query parameter.\n` +
       `\n` +
@@ -56,7 +56,7 @@ export const validateQuery = (
     );
   }
   
-  logger.debug(`Query validation passed for ${operation}`, { query });
+  logger.debug('Query validation passed');
 };
 
 /**
@@ -82,7 +82,7 @@ export const validateOperationParams = (
   
   // null is not valid - must be object or undefined
   if (params === null) {
-    logger.error(`Params cannot be null for ${operation}`, { params });
+    logger.error('Params cannot be null');
     throw new Error(
       `[${operation}] Invalid operation parameters.\n` +
       `\n` +
@@ -98,7 +98,7 @@ export const validateOperationParams = (
   }
   
   if (typeof params !== 'object') {
-    logger.error(`Invalid params type for ${operation}`, { params, type: typeof params });
+    logger.error('Invalid params type');
     throw new Error(
       `[${operation}] Invalid operation parameters.\n` +
       `\n` +
@@ -113,7 +113,7 @@ export const validateOperationParams = (
   }
   
   if (Array.isArray(params)) {
-    logger.error(`Params cannot be an array for ${operation}`, { params });
+    logger.error('Params cannot be an array');
     throw new Error(
       `[${operation}] Invalid operation parameters.\n` +
       `\n` +
@@ -138,7 +138,7 @@ export const validateOperationParams = (
       ));
     
     if (!isValidType) {
-      logger.error(`Invalid param value type for ${operation}`, { key, value, valueType });
+      logger.error('Invalid param value type');
       throw new Error(
         `[${operation}] Invalid value type for parameter "${key}".\n` +
         `\n` +
@@ -149,7 +149,7 @@ export const validateOperationParams = (
     }
   }
   
-  logger.debug(`Operation params validation passed for ${operation}`, { params });
+  logger.debug('Operation params validation passed');
 };
 
 /**
@@ -164,7 +164,7 @@ export const validateFinderName = (
   operation: string
 ): void => {
   if (!finder || typeof finder !== 'string') {
-    logger.error(`Invalid finder name for ${operation}`, { finder, type: typeof finder });
+    logger.error('Invalid finder name');
     throw new Error(
       `[${operation}] Finder name must be a non-empty string.\n` +
       `\n` +
@@ -173,7 +173,7 @@ export const validateFinderName = (
   }
   
   if (finder.trim().length === 0) {
-    logger.error(`Empty finder name for ${operation}`, { finder });
+    logger.error('Empty finder name');
     throw new Error(
       `[${operation}] Finder name cannot be empty or whitespace only.\n` +
       `\n` +
@@ -181,7 +181,7 @@ export const validateFinderName = (
     );
   }
   
-  logger.debug(`Finder name validation passed for ${operation}`, { finder });
+  logger.debug('Finder name validation passed');
 };
 
 /**
@@ -196,7 +196,7 @@ export const validateActionName = (
   operation: string
 ): void => {
   if (!action || typeof action !== 'string') {
-    logger.error(`Invalid action name for ${operation}`, { action, type: typeof action });
+    logger.error('Invalid action name');
     throw new Error(
       `[${operation}] Action name must be a non-empty string.\n` +
       `\n` +
@@ -205,7 +205,7 @@ export const validateActionName = (
   }
   
   if (action.trim().length === 0) {
-    logger.error(`Empty action name for ${operation}`, { action });
+    logger.error('Empty action name');
     throw new Error(
       `[${operation}] Action name cannot be empty or whitespace only.\n` +
       `\n` +
@@ -213,7 +213,7 @@ export const validateActionName = (
     );
   }
   
-  logger.debug(`Action name validation passed for ${operation}`, { action });
+  logger.debug('Action name validation passed');
 };
 
 /**
@@ -228,7 +228,7 @@ export const validateFacetName = (
   operation: string
 ): void => {
   if (!facet || typeof facet !== 'string') {
-    logger.error(`Invalid facet name for ${operation}`, { facet, type: typeof facet });
+    logger.error('Invalid facet name');
     throw new Error(
       `[${operation}] Facet name must be a non-empty string.\n` +
       `\n` +
@@ -237,7 +237,7 @@ export const validateFacetName = (
   }
   
   if (facet.trim().length === 0) {
-    logger.error(`Empty facet name for ${operation}`, { facet });
+    logger.error('Empty facet name');
     throw new Error(
       `[${operation}] Facet name cannot be empty or whitespace only.\n` +
       `\n` +
@@ -245,6 +245,6 @@ export const validateFacetName = (
     );
   }
   
-  logger.debug(`Facet name validation passed for ${operation}`, { facet });
+  logger.debug('Facet name validation passed');
 };
 

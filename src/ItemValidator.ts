@@ -29,26 +29,14 @@ const validatePKForItem = <
   L5 extends string = never,
 >(item: Item<S, L1, L2, L3, L4, L5>, pkType: S): Item<S, L1, L2, L3, L4, L5> => {
   if (!item) {
-    logger.error('Item validation failed - item is undefined', {
-      component: 'core',
-      operation: 'validatePK',
-      expectedType: pkType,
-      item,
-      suggestion: 'Ensure the operation returns a valid item object, not undefined/null'
-    });
+    logger.error('Item validation failed - item is undefined');
     throw new Error(
       `Item validation failed: item is undefined. Expected item of type '${pkType}'. ` +
       `This usually indicates a database operation returned null/undefined unexpectedly.`
     );
   }
   if (!item.key) {
-    logger.error('Item validation failed - item missing key', {
-      component: 'core',
-      operation: 'validatePK',
-      expectedType: pkType,
-      item,
-      suggestion: 'Ensure the item has a valid key property with kt and pk fields'
-    });
+    logger.error('Item validation failed - item missing key');
     throw new Error(
       `Item validation failed: item does not have a key property. Expected key with type '${pkType}'. ` +
       `Item: ${summarizePayload(item)}. This indicates a database processing error.`
@@ -57,15 +45,7 @@ const validatePKForItem = <
 
   const keyTypeArray = toKeyTypeArray(item.key as ComKey<S, L1, L2, L3, L4, L5> | PriKey<S>);
   if (keyTypeArray[0] !== pkType) {
-    logger.error('Key type mismatch during validation', {
-      component: 'core',
-      operation: 'validatePK',
-      expectedType: pkType,
-      actualType: keyTypeArray[0],
-      keyTypeArray,
-      itemKey: item.key,
-      suggestion: `Ensure the item key has kt: '${pkType}', not '${keyTypeArray[0]}'`
-    });
+    logger.error('Key type mismatch during validation');
     throw new Error(
       `Item has incorrect primary key type. Expected '${pkType}', got '${keyTypeArray[0]}'. ` +
       `Key: ${summarizeKey(item.key)}. This indicates a data model mismatch.`
@@ -102,7 +82,7 @@ export const validatePK = <
     input: Item<S, L1, L2, L3, L4, L5> | Item<S, L1, L2, L3, L4, L5>[],
     pkType: S,
   ): Item<S, L1, L2, L3, L4, L5> | Item<S, L1, L2, L3, L4, L5>[] => {
-  logger.trace('Checking Return Type', { input });
+  logger.trace('Checking Return Type');
 
   if (Array.isArray(input)) {
     return input.map((item) => validatePKForItem(item, pkType));
@@ -138,27 +118,16 @@ export const validateKeys = <
     item: Item<S, L1, L2, L3, L4, L5>,
     keyTypes: AllItemTypeArrays<S, L1, L2, L3, L4, L5>,
   ): Item<S, L1, L2, L3, L4, L5> => {
-  logger.trace('Checking Return Type', { item });
+  logger.trace('Checking Return Type');
   if (!item) {
-    logger.error('Key validation failed - item is undefined', {
-      component: 'core',
-      operation: 'validateKeys',
-      expectedKeyTypes: keyTypes,
-      suggestion: 'Ensure the operation returns a valid item object, not undefined/null'
-    });
+    logger.error('Key validation failed - item is undefined');
     throw new Error(
       `Key validation failed: item is undefined. Expected item with key types [${keyTypes.join(', ')}]. ` +
       `This usually indicates a database operation returned null/undefined unexpectedly.`
     );
   }
   if (!item.key) {
-    logger.error('Key validation failed - item missing key', {
-      component: 'core',
-      operation: 'validateKeys',
-      expectedKeyTypes: keyTypes,
-      item: summarizePayload(item),
-      suggestion: 'Ensure the item has a valid key property'
-    });
+    logger.error('Key validation failed - item missing key');
     throw new Error(
       `Key validation failed: item does not have a key property. Expected key with types [${keyTypes.join(', ')}]. ` +
       `Item: ${summarizePayload(item)}. This indicates a database processing error.`
@@ -167,16 +136,7 @@ export const validateKeys = <
 
   const keyTypeArray = toKeyTypeArray(item.key as ComKey<S, L1, L2, L3, L4, L5> | PriKey<S>);
   if (keyTypeArray.length !== keyTypes.length) {
-    logger.error('Key hierarchy depth mismatch', {
-      component: 'core',
-      operation: 'validateKeys',
-      expectedKeyTypes: keyTypes,
-      expectedDepth: keyTypes.length,
-      actualKeyTypes: keyTypeArray,
-      actualDepth: keyTypeArray.length,
-      itemKey: item.key,
-      suggestion: `Check coordinate definition. Expected hierarchy depth of ${keyTypes.length}, got ${keyTypeArray.length}`
-    });
+    logger.error('Key hierarchy depth mismatch');
     throw new Error(
       `Item has incorrect key hierarchy depth. Expected ${keyTypes.length} levels [${keyTypes.join(' > ')}], ` +
       `but got ${keyTypeArray.length} levels [${keyTypeArray.join(' > ')}]. ` +
@@ -186,14 +146,7 @@ export const validateKeys = <
 
   const match: boolean = JSON.stringify(keyTypeArray) === JSON.stringify(keyTypes);
   if (!match) {
-    logger.error('Key Type Array Mismatch', {
-      component: 'core',
-      operation: 'validateKeys',
-      expectedKeyTypes: keyTypes,
-      actualKeyTypes: keyTypeArray,
-      itemKey: item.key,
-      suggestion: `Ensure item key matches expected hierarchy: [${keyTypes.join(' > ')}]`
-    });
+    logger.error('Key Type Array Mismatch');
     throw new Error(
       `Item has incorrect key types. Expected [${keyTypes.join(' > ')}], but got [${keyTypeArray.join(' > ')}]. ` +
       `Key: ${summarizeKey(item.key)}. This indicates a data model mismatch.`
