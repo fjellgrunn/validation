@@ -61,3 +61,24 @@ printf '%s\n' 'Strict Bundler passed'
 npm audit --omit=dev --audit-level=info --json > audit.json
 node -e 'require("node:assert/strict").equal(require("./audit.json").metadata.vulnerabilities.total, 0)'
 printf '%s\n' 'Zero production audit findings'
+
+# The logger batches diagnostics. Inspect both streams after the process has exited.
+diagnostics=$(LOG_LEVEL=TRACE node --input-type=module 2>&1 <<'JS'
+import assert from 'node:assert/strict';
+import { validateKey, validateLocations, validatePK, validateQuery } from '@fjell/validation';
+const loc = [{ kt: 'team', lk: 'owner-sentinel' }];
+const key = { kt: 'registration', pk: 0, loc };
+const coordinate = { kta: ['registration', 'team'], scopes: ['scope-sentinel'] };
+const op = 'operation-sentinel';
+validateKey(key, coordinate, op);
+validateLocations(loc, coordinate, op);
+validatePK({ key, name: 'body-sentinel' }, 'registration');
+validateQuery({ compoundCondition: { compoundType: 'AND', conditions: [
+  { column: 'name', operator: '==', value: 'filter-sentinel' }
+] } }, op);
+assert.throws(() => validateKey({ ...key, kt: 'wrong' }, coordinate, op), /Invalid key type for operation-sentinel operation/);
+JS
+)
+[[ "$diagnostics" == *'Key validation passed'* && "$diagnostics" == *'Checking Return Type'* ]]
+[[ "$diagnostics" == *'Key type mismatch'* && "$diagnostics" != *'sentinel'* ]]
+printf '%s\n' 'Packed validation diagnostics passed'

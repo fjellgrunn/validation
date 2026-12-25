@@ -39,13 +39,7 @@ const validateLocationKeyOrder = <
   
   // Check if lengths match
   if (expectedLocationTypes.length !== actualLocationTypes.length) {
-    logger.error('Location key array length mismatch', {
-      expected: expectedLocationTypes.length,
-      actual: actualLocationTypes.length,
-      key,
-      coordinate,
-      operation
-    });
+    logger.error('Location key array length mismatch');
     
     // Build detailed error message
     const expectedOrder = expectedLocationTypes.map((kt, i) =>
@@ -72,14 +66,7 @@ const validateLocationKeyOrder = <
   // Check if each position matches
   for (let i = 0; i < expectedLocationTypes.length; i++) {
     if (expectedLocationTypes[i] !== actualLocationTypes[i]) {
-      logger.error('Location key array order mismatch', {
-        position: i,
-        expected: expectedLocationTypes[i],
-        actual: actualLocationTypes[i],
-        key,
-        coordinate,
-        operation
-      });
+      logger.error('Location key array order mismatch');
       
       // Build detailed error message
       const expectedOrder = expectedLocationTypes.map((kt, i) =>
@@ -149,7 +136,7 @@ export const validateKey = <
     coordinate: Coordinate<S, L1, L2, L3, L4, L5>,
     operation: string
   ): void => {
-  logger.debug(`Validating key for ${operation}`, { key, coordinate: coordinate.kta });
+  logger.debug('Validating key');
   
   // Check for null/undefined early
   if (!key || key === null) {
@@ -172,7 +159,7 @@ export const validateKey = <
   // Validate that the key type matches the library type
   if (isCompositeLibrary && !keyIsComposite) {
     // This is a composite library but received a primary key
-    logger.error(`Composite library received primary key in ${operation}`, { key, coordinate });
+    logger.error('Composite library received primary key');
     
     const keyTypeArray = coordinate.kta;
     
@@ -204,7 +191,7 @@ export const validateKey = <
   
   if (!isCompositeLibrary && keyIsComposite) {
     // This is a primary library but received a composite key
-    logger.error(`Primary library received composite key in ${operation}`, { key, coordinate });
+    logger.error('Primary library received composite key');
     
     const keyTypeArray = coordinate.kta;
     
@@ -226,7 +213,7 @@ export const validateKey = <
   
   if (!keyIsPrimary && !keyIsComposite) {
     // Invalid key structure
-    logger.error(`Invalid key structure in ${operation}`, { key, coordinate });
+    logger.error('Invalid key structure');
     
     throw new Error(
       `Invalid key structure for ${operation} operation.\n` +
@@ -245,12 +232,7 @@ export const validateKey = <
   // Validate that the key's kt field matches the expected primary key type
   const expectedKeyType = coordinate.kta[0];
   if ((key as any).kt !== expectedKeyType) {
-    logger.error(`Key type mismatch in ${operation}`, {
-      expected: expectedKeyType,
-      received: (key as any).kt,
-      key,
-      coordinate
-    });
+    logger.error('Key type mismatch');
     
     throw new Error(
       `Invalid key type for ${operation} operation.\n` +
@@ -270,14 +252,14 @@ export const validateKey = <
     // Empty loc array is a special case: it means "find by primary key across all locations"
     // This is used for foreign key references to composite items where the location context is unknown
     if (comKey.loc.length === 0) {
-      logger.debug(`Empty loc array detected in ${operation} - will search across all locations`, { key });
+      logger.debug('Empty loc array detected - will search across all locations');
     } else {
       // For non-empty loc arrays, validate the order matches the expected hierarchy
       validateLocationKeyOrder(comKey, coordinate, operation);
     }
   }
   
-  logger.debug(`Key validation passed for ${operation}`, { key });
+  logger.debug('Key validation passed');
 };
 
 /**
