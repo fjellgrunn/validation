@@ -1,7 +1,7 @@
 {
   "name": "@fjell/validation",
   "description": "Validation Logic for Fjell Items and Keys",
-  "version": "5.0.2",
+  "version": "5.0.3",
   "keywords": [
     "validation",
     "fjell"
@@ -21,7 +21,10 @@
     "guide",
     "src",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "AGENTS.md",
+    "FJELL_AGENT.json",
+    "agent"
   ],
   "type": "module",
   "scripts": {
@@ -34,8 +37,8 @@
     "prepublishOnly": "npm run clean && npm run build"
   },
   "dependencies": {
-    "@fjell/logging": "5.0.1",
-    "@fjell/types": "5.0.0"
+    "@fjell/logging": "5.0.2",
+    "@fjell/types": "5.0.1"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3.3.5",
