@@ -1,32 +1,26 @@
-# Integration Guide
+# Connecting @fjell/validation
 
-Guide for integrating `@fjell/validation` into larger Fjell-based systems.
+Use the verified tag for reproduction. Recheck the version in `package.json` before applying this to a newer checkout.
 
-## Where It Fits
+## Where it fits
 
-Validation utilities for keys, item payloads, schema constraints, and location metadata.
+Catch incomplete keys and malformed input at the point where it first enters the application. The package vocabulary varies by language. Apply the domain rules for the particular fields and references as well.
 
-## Recommended Integration Pattern
+The [example](usage.md) makes one point observable. A key carries the nearest parent first. The validator accepts a zero identifier and throws when the season and team trade places. The negative case produces an expected order diagnostic. Correct structure alone cannot establish ownership.
 
-- Run validation at API boundaries before calling @fjell/lib or backend libraries
-- Convert validation failures into deterministic HTTP error payloads
-- Use the same validation functions in tests to keep fixtures aligned with runtime rules
+## Two connections to consider
 
-## System Composition Checklist
+| Neighbor | How the application uses it |
+| --- | --- |
+| [@fjell/types](https://getfjell.com/types.html?language=typescript) | Use a composite key for a registration that cannot exist outside its season. |
+| [@fjell/express-router](https://getfjell.com/express-router.html?language=typescript) | Check the route, body and authenticated owner before giving a write to the library. |
 
-- Define package boundaries: schema/types, transport, operations, adapters, and UI.
-- Keep contracts stable by sharing @fjell/types interfaces where applicable.
-- Centralize retries/timeouts/logging around infrastructure-facing operations.
-- Validate inputs at API boundaries before invoking persistence or provider layers.
-- Add contract and integration tests for every generated workflow.
+These are design choices. The actual direct Fjell relationships in the [release manifest](https://github.com/fjellgrunn/validation/blob/a6d3e15d36719fb4db6f99672be3842fd85e641e/package.json) are listed below.
 
-## Cross-Library Pairings
+[@fjell/logging](https://getfjell.com/logging.html?language=typescript), [@fjell/types](https://getfjell.com/types.html?language=typescript).
 
-- Pair with @fjell/types for shared contracts.
-- Pair with @fjell/validation for input and schema checks.
-- Pair with @fjell/logging for observability in integration flows.
-- Pair with storage/router/provider packages based on your runtime architecture.
+## Try the boundary in your application
 
-## Integration Example Shape
+Round-trip numeric zero. Try an empty location list and a missing parent. Reject the invalid shape before calling the store.
 
-Use this package behind an application service layer that exposes stable domain methods. Generated code should call those service methods, not raw infrastructure primitives, unless your architecture intentionally keeps infrastructure at the edge.
+Check an outcome and its side effects separately. Keep the authorization decision with the application. [Read the related chapters](https://getfjell.com/books.html#route-identity) or [run the focused checks](playbooks.md).
