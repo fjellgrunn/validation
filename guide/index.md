@@ -1,24 +1,13 @@
-# @fjell/validation in a team roster
+# @fjell/validation · Validate keys before a lookup
 
-[@fjell/validation@5.0.2](https://www.npmjs.com/package/@fjell/validation/v/5.0.2) · [source v5.0.2](https://github.com/fjellgrunn/validation/tree/a6d3e15d36719fb4db6f99672be3842fd85e641e) · [field guide](https://getfjell.com/validation.html?language=typescript)
+Checks the kind, ID and parent order of an Item key against its expected coordinate. Validate application fields, permissions and the required ancestor count separately.
 
-**Branch differs.** At the time of this check `master` carried `4.4.0`. Run the example against the release below. Recheck exports and tests before changing this branch.
+[npm 5.0.3](https://www.npmjs.com/package/@fjell/validation/v/5.0.3) · [Release source](https://github.com/fjellgrunn/validation/tree/593e066fba6d61072e1080a85400eb8049990ac3) · [Manifest](https://github.com/fjellgrunn/validation/blob/593e066fba6d61072e1080a85400eb8049990ac3/package.json)
 
-## What if the parents arrive in URL order?
+This branch contains `4.4.0`. The example installs **5.0.3** in a new directory. Use the release source above when inspecting its implementation.
 
-A key carries the nearest parent first. The validator accepts a zero identifier and throws when the season and team trade places.
+- [Install the package and run an example](usage.md)
+- [Public API and integration](integration.md)
+- [Test a change](playbooks.md)
 
-| Decision | Criterion |
-| --- | --- |
-| Choose this library | Catch incomplete keys and malformed input at the point where it first enters the application. |
-| Keep it simpler | An existing boundary validator may already enforce the full key and its parent sequence. Add a second pass only for a demonstrated gap. |
-| Responsibility of the caller | The package vocabulary varies by language. Apply the domain rules for the particular fields and references as well. |
-
-## Choose a starting point
-
-- [Run one program](usage.md) from a clean consumer. Expected result — Zero passed. A reversed parent chain failed before storage.
-- [Trace the interfaces](integration.md) to see what belongs in the surrounding application.
-- [Check the source and plan a failure case](playbooks.md) against the verified release.
-- [Read the field books](https://getfjell.com/books.html#route-identity) · Should this be an Item, a PItem or a CItem?
-
-[Decision data](https://getfjell.com/agents/validation.json) · [All sixteen exercises](https://github.com/fjellgrunn/example-node/blob/a67a9797ed28874a4d0cb6c7c2512ea2673ae076/recipes.json)
+[API reference](https://getfjell.com/validation.html?language=typescript) · [Diagram](https://getfjell.com/diagrams.html?language=typescript#flow-validation) · [Dependencies](https://getfjell.com/architecture.html?language=typescript#part-validation) · [Tests](https://getfjell.com/validation.html?language=typescript#reference-check)

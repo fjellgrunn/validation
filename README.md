@@ -1,26 +1,74 @@
-[![Fjell Validation · TypeScript. Check keys and records at the boundary.](https://raw.githubusercontent.com/fjellgrunn/.github/852d51c72c2be6148576036a765d66b113c54f45/art/validation.jpg)](https://getfjell.com/validation.html?language=typescript)
-
-[Field guide](https://getfjell.com/validation.html?language=typescript) · [Diagram](https://getfjell.com/diagrams.html?language=typescript#flow-validation) · [Connections](https://getfjell.com/architecture.html?language=typescript#part-validation) · [For agents](https://getfjell.com/agents.html)
-
 # @fjell/validation
 
-> Check a key at a boundary. Accept a numeric zero, then swap two parents and require the malformed path to fail.
+Checks the kind, ID and parent order of an Item key against its expected coordinate. Validate application fields, permissions and the required ancestor count separately.
 
-**Working with a coding agent?** This branch carries 4.4.0. For [@fjell/validation 5.0.3](https://github.com/fjellgrunn/validation/blob/593e066fba6d61072e1080a85400eb8049990ac3/AGENTS.md), open the [contract](https://github.com/fjellgrunn/validation/blob/593e066fba6d61072e1080a85400eb8049990ac3/FJELL_AGENT.json) and the [tested example](https://github.com/fjellgrunn/example-node/blob/e2e65a79e7de063ed90d258fa3e14faca21c11ce/examples/validation.mts). [Choose the matching guide](AGENTS.md) before asking for a change. The example below uses 5.0.2.
+[npm 5.0.3](https://www.npmjs.com/package/@fjell/validation/v/5.0.3) · [Release source](https://github.com/fjellgrunn/validation/tree/593e066fba6d61072e1080a85400eb8049990ac3) · [Manifest](https://github.com/fjellgrunn/validation/blob/593e066fba6d61072e1080a85400eb8049990ac3/package.json)
 
-## What if the parents arrive in URL order?
+This branch contains `4.4.0`. The example installs **5.0.3** in a new directory. Use the release source above when inspecting its implementation.
 
-**[@fjell/validation@5.0.2](https://github.com/fjellgrunn/validation/tree/a6d3e15d36719fb4db6f99672be3842fd85e641e) · Node.js 22 + 24**
+## Reject a reversed parent chain
 
-Zero passed. A reversed parent chain failed before storage.
+The closest parent comes first in loc. Check the number of ancestors, the application’s ID rules and the caller’s permissions before querying a store.
 
-[Run the example](guide/usage.md) · [View source](https://github.com/fjellgrunn/example-node/blob/a67a9797ed28874a4d0cb6c7c2512ea2673ae076/examples/validation.mts) · [Agent playbook](guide/playbooks.md) · [When to use it](guide/index.md)
+Save [validation.mjs](https://github.com/fjellgrunn/validation/blob/master/docs/validation.mjs) in an empty directory. Run the following with Node.js 22.14+ or 24 and npm.
 
-The negative case produces an expected order diagnostic. Correct structure alone cannot establish ownership.
+```sh
+npm install --save-exact @fjell/validation@5.0.3 @fjell/core@5.0.3
+node validation.mjs
+```
 
-> At verification, this branch carried 4.4.0. Use the linked tag to reproduce @fjell/validation@5.0.2.
+```js
+import { validateComKey } from "@fjell/validation";
+import { createCoordinate } from "@fjell/core";
 
-Validation logic for Fjell items and keys. This package contains validators that can be used on both client and server side.
+const coordinate = createCoordinate(["entry", "statement", "account"]);
+const loc = [{ kt: "statement", lk: 3 }, { kt: "account", lk: "A" }];
+const key = { kt: "entry", pk: 0, loc };
+validateComKey(key, coordinate, "get");
+console.log("accepted");
+try {
+  validateComKey({ ...key, loc: [...loc].reverse() }, coordinate, "get");
+} catch (error) {
+  if (!/order|expected/i.test(error.message)) throw error;
+  console.log("rejected");
+}
+```
+
+Expected output
+
+```text
+accepted
+rejected
+```
+
+## Validate keys before a lookup
+
+Check the kind and ID of the requested record and every parent. For a request under account A, a body containing a key under B must fail before storage access. Check the caller’s permissions separately.
+
+| API | Use |
+| --- | --- |
+| `validateKey` | Check the supplied key against the operation’s declared types. |
+| `validateComKey` | Check the leaf and parent locations for a contained record. |
+| `validateLocations` | Verify the number, type and order of parent locations. |
+
+Passing a key guard cannot prove that the record exists. Reject a malformed path before the store is called, then test absence and storage failure separately.
+
+## Application checks
+
+Test a missing ancestor, reversed locations, an incorrect parent and numeric ID zero. Count storage calls and confirm that rejected requests never reach the adapter.
+
+## Documentation
+
+[API reference](https://getfjell.com/validation.html?language=typescript) · [Diagram](https://getfjell.com/diagrams.html?language=typescript#flow-validation) · [Dependencies](https://getfjell.com/architecture.html?language=typescript#part-validation) · [Tests](https://getfjell.com/validation.html?language=typescript#reference-check)
+
+[Integration and tests](https://github.com/fjellgrunn/validation/blob/master/docs/README.md) · [More examples](https://getfjell.com/example-node.html#sample-validation) · [Agent guide](https://getfjell.com/agents.html#guide-validation)
+
+## Source branch
+
+The notes below refer to the earlier source line in this branch (`4.4.0`). For the npm API and installation command, use the version listed above.
+
+<details>
+<summary>Earlier API notes and migration details</summary>
 
 ## Installation
 
@@ -39,3 +87,4 @@ validatePriKey(account, 'account', 'get');
 
 This check accepts the numeric identifier `0` and throws if the key has the wrong kind. Check the caller’s permission to read that account separately.
 
+</details>
