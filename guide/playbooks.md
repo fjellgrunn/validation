@@ -1,41 +1,54 @@
-# @fjell/validation playbook
+# @fjell/validation · Test an integration
 
-[@fjell/validation@5.0.2](https://www.npmjs.com/package/@fjell/validation/v/5.0.2) · [source v5.0.2](https://github.com/fjellgrunn/validation/tree/a6d3e15d36719fb4db6f99672be3842fd85e641e) · [field guide](https://getfjell.com/validation.html?language=typescript)
+[npm 5.0.3](https://www.npmjs.com/package/@fjell/validation/v/5.0.3) · [Release source](https://github.com/fjellgrunn/validation/tree/593e066fba6d61072e1080a85400eb8049990ac3) · [Manifest](https://github.com/fjellgrunn/validation/blob/593e066fba6d61072e1080a85400eb8049990ac3/package.json)
 
-**Branch differs.** At the time of this check `master` carried `4.4.0`. Run the example against the release below. Recheck exports and tests before changing this branch.
+This branch contains `4.4.0`. The example installs **5.0.3** in a new directory. Use the release source above when inspecting its implementation.
 
-## 1. Decide before adding a dependency
+## Verify the release
 
-Catch incomplete keys and malformed input at the point where it first enters the application. An existing boundary validator may already enforce the full key and its parent sequence. Add a second pass only for a demonstrated gap.
+1. Use an empty directory and the [example program](https://github.com/fjellgrunn/validation/blob/master/docs/validation.mjs). Check the output against the example below.
+2. Inspect the dependency tree with `npm ls @fjell/validation` and confirm `5.0.3`. Match the installed version to the [release source](https://github.com/fjellgrunn/validation/tree/593e066fba6d61072e1080a85400eb8049990ac3) before comparing behavior.
+3. Test a missing ancestor, reversed locations, an incorrect parent and numeric ID zero. Count storage calls and confirm that rejected requests never reach the adapter.
 
-Read the [decision record](https://getfjell.com/agents/validation.json) or run `node src/cli.mjs explain validation typescript` in [Navigator v0.2.0](https://github.com/fjellgrunn/navigator/tree/v0.2.0). The decision includes a proposed test. An adviser cannot certify the environment where your application will run.
+Passing a key guard cannot prove that the record exists. Reject a malformed path before the store is called, then test absence and storage failure separately.
 
-## 2. Reproduce one behavior
+## Reject a reversed parent chain
 
-Follow [the consumer run](usage.md). Match the package version, source SHA-256 and observation from `node scripts/run.mjs --json validation` with the [pinned recipe](https://github.com/fjellgrunn/example-node/blob/a67a9797ed28874a4d0cb6c7c2512ea2673ae076/recipes.json). If the dependency tree differs, record it before changing any code.
+The closest parent comes first in loc. Check the number of ancestors, the application’s ID rules and the caller’s permissions before querying a store.
 
-The negative case produces an expected order diagnostic. Correct structure alone cannot establish ownership.
+Save [validation.mjs](https://github.com/fjellgrunn/validation/blob/master/docs/validation.mjs) in an empty directory. Run the following with Node.js 22.14+ or 24 and npm.
 
-## 3. Check the source
+```sh
+npm install --save-exact @fjell/validation@5.0.3 @fjell/core@5.0.3
+node validation.mjs
+```
 
-Use Node.js 22.14+ or 24 in a fresh folder. The checked source revision is `a6d3e15d36719fb4db6f99672be3842fd85e641e`.
+```js
+import { validateComKey } from "@fjell/validation";
+import { createCoordinate } from "@fjell/core";
 
-~~~sh
-git clone --depth 1 --branch v5.0.2 https://github.com/fjellgrunn/validation.git inspect-validation
-cd inspect-validation
-test "$(git rev-parse HEAD)" = "a6d3e15d36719fb4db6f99672be3842fd85e641e" || exit 1
-npm ci
-node node_modules/vitest/vitest.mjs run tests/Diagnostics.test.ts tests/KeyValidator.test.ts tests/LocationValidator.test.ts
-~~~
+const coordinate = createCoordinate(["entry", "statement", "account"]);
+const loc = [{ kt: "statement", lk: 3 }, { kt: "account", lk: "A" }];
+const key = { kt: "entry", pk: 0, loc };
+validateComKey(key, coordinate, "get");
+console.log("accepted");
+try {
+  validateComKey({ ...key, loc: [...loc].reverse() }, coordinate, "get");
+} catch (error) {
+  if (!/order|expected/i.test(error.message)) throw error;
+  console.log("rejected");
+}
+```
 
-This focused run passed **73 tests** on each of Node.js 22.24 and 24.24. The consumer above runs against npm. The tests here exercise a source checkout.
+Expected output
 
-- [tests/Diagnostics.test.ts](https://github.com/fjellgrunn/validation/blob/a6d3e15d36719fb4db6f99672be3842fd85e641e/tests/Diagnostics.test.ts)
-- [tests/KeyValidator.test.ts](https://github.com/fjellgrunn/validation/blob/a6d3e15d36719fb4db6f99672be3842fd85e641e/tests/KeyValidator.test.ts)
-- [tests/LocationValidator.test.ts](https://github.com/fjellgrunn/validation/blob/a6d3e15d36719fb4db6f99672be3842fd85e641e/tests/LocationValidator.test.ts)
+```text
+accepted
+rejected
+```
 
-## 4. Extend the exercise
+## Review a change
 
-Run the check on both create and update. Count adapter calls. Mismatched parents should trigger zero writes. Then swap only the team ID and check the caller’s permissions.
+Check the consumer’s lockfile and the selected operation before editing. Reproduce the failing case in isolation. Keep a regression test for both success and failure. Compare the observable result and generated requests or stored values with the previous release before rollout.
 
-This is a proposed application check. Record the setup, inputs, observations and any remaining differences. State whether the backing service was real, emulated or absent.
+[API reference](https://getfjell.com/validation.html?language=typescript) · [Diagram](https://getfjell.com/diagrams.html?language=typescript#flow-validation) · [Dependencies](https://getfjell.com/architecture.html?language=typescript#part-validation) · [Tests](https://getfjell.com/validation.html?language=typescript#reference-check)

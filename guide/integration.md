@@ -1,26 +1,32 @@
-# Connecting @fjell/validation
+# @fjell/validation · Integration
 
-**Branch differs.** At the time of this check `master` carried `4.4.0`. Run the example against the release below. Recheck exports and tests before changing this branch.
+[npm 5.0.3](https://www.npmjs.com/package/@fjell/validation/v/5.0.3) · [Release source](https://github.com/fjellgrunn/validation/tree/593e066fba6d61072e1080a85400eb8049990ac3) · [Manifest](https://github.com/fjellgrunn/validation/blob/593e066fba6d61072e1080a85400eb8049990ac3/package.json)
 
-## Where it fits
+This branch contains `4.4.0`. The example installs **5.0.3** in a new directory. Use the release source above when inspecting its implementation.
 
-Catch incomplete keys and malformed input at the point where it first enters the application. The package vocabulary varies by language. Apply the domain rules for the particular fields and references as well.
+## Validate keys before a lookup
 
-The [example](usage.md) makes one point observable. A key carries the nearest parent first. The validator accepts a zero identifier and throws when the season and team trade places. The negative case produces an expected order diagnostic. Correct structure alone cannot establish ownership.
+Check the kind and ID of the requested record and every parent. For a request under account A, a body containing a key under B must fail before storage access. Check the caller’s permissions separately.
 
-## Two connections to consider
-
-| Neighbor | How the application uses it |
+| API | Use |
 | --- | --- |
-| [@fjell/types](https://getfjell.com/types.html?language=typescript) | Use a composite key for a registration that cannot exist outside its season. |
-| [@fjell/express-router](https://getfjell.com/express-router.html?language=typescript) | Check the route, body and authenticated owner before giving a write to the library. |
+| `validateKey` | Check the supplied key against the operation’s declared types. |
+| `validateComKey` | Check the leaf and parent locations for a contained record. |
+| `validateLocations` | Verify the number, type and order of parent locations. |
 
-These are design choices. The actual direct Fjell relationships in the [release manifest](https://github.com/fjellgrunn/validation/blob/a6d3e15d36719fb4db6f99672be3842fd85e641e/package.json) are listed below.
+Passing a key guard cannot prove that the record exists. Reject a malformed path before the store is called, then test absence and storage failure separately.
 
-[@fjell/logging](https://getfjell.com/logging.html?language=typescript), [@fjell/types](https://getfjell.com/types.html?language=typescript).
+## Direct dependencies
 
-## Try the boundary in your application
+Declared Fjell dependencies in the [release manifest](https://github.com/fjellgrunn/validation/blob/593e066fba6d61072e1080a85400eb8049990ac3/package.json).
 
-Round-trip numeric zero. Try an empty location list and a missing parent. Reject the invalid shape before calling the store.
+- [`@fjell/logging`](https://getfjell.com/logging.html?language=typescript) · `5.0.2`
+- [`@fjell/types`](https://getfjell.com/types.html?language=typescript) · `5.0.1`
 
-Check an outcome and its side effects separately. Keep the authorization decision with the application. [Read the related chapters](https://getfjell.com/books.html#route-identity) or [run the focused checks](playbooks.md).
+## Related APIs
+
+- [Primary keys and composite keys](https://getfjell.com/types.html?language=typescript)
+- [Key equality and store behavior](https://getfjell.com/core.html?language=typescript)
+- [Route parameters and authorization](https://getfjell.com/express-router.html?language=typescript)
+
+[Run the example](usage.md) · [Verify the result](playbooks.md)
